@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="org.hms.controller.DoctorController">
+
+    <center>
+        <VBox spacing="15">
+
+            <!-- FIXED PADDING -->
+            <padding>
+                <Insets top="15" right="15" bottom="15" left="15"/>
+            </padding>
+
+            <!-- TITLE -->
+            <Label text="Doctor Management"
+                   style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+
+            <!-- FORM -->
+            <GridPane hgap="10" vgap="10">
+
+                <Label text="ID:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtId"
+                           editable="false"
+                           GridPane.rowIndex="0"
+                           GridPane.columnIndex="1"/>
+
+                <Label text="First Name:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtFirstName"
+                           GridPane.rowIndex="1"
+                           GridPane.columnIndex="1"/>
+
+                <Label text="Last Name:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtLastName"
+                           GridPane.rowIndex="2"
+                           GridPane.columnIndex="1"/>
+
+                <Label text="Phone Number:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtPhoneNumber"
+                           GridPane.rowIndex="3"
+                           GridPane.columnIndex="1"/>
+
+                <Label text="Speciality:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtSpeciality"
+                           GridPane.rowIndex="4"
+                           GridPane.columnIndex="1"/>
+
+            </GridPane>
+
+            <!-- BUTTONS -->
+            <HBox spacing="10">
+                <Button text="Save" onAction="#handleSave"/>
+                <Button text="Update" onAction="#handleUpdate"/>
+                <Button text="Delete" onAction="#handleDelete"/>
+                <Button text="Clear" onAction="#clearForm"/>
+            </HBox>
+
+            <!-- TABLE -->
+            <TableView fx:id="tableDoctors" prefHeight="300">
+
+                <columns>
+                    <TableColumn fx:id="colId" text="ID" prefWidth="60"/>
+                    <TableColumn fx:id="colFirstName" text="First Name" prefWidth="120"/>
+                    <TableColumn fx:id="colLastName" text="Last Name" prefWidth="120"/>
+                    <TableColumn fx:id="colPhoneNumber" text="Phone" prefWidth="120"/>
+                    <TableColumn fx:id="colSpeciality" text="Speciality" prefWidth="140"/>
+                </columns>
+
+            </TableView>
+
+        </VBox>
+    </center>
+
+</BorderPane>

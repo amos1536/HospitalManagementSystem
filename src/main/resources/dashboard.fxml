@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="org.hms.controller.DashboardController"
+            stylesheets="@dashboard.css">
+
+    <!-- LEFT SIDEBAR -->
+    <left>
+        <VBox spacing="15"
+              style="-fx-background-color: #2C3E50;"
+              alignment="TOP_CENTER"
+              prefWidth="180">
+
+            <!-- FIXED PADDING -->
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+
+            <!-- SIDEBAR BUTTONS WITH UNICODE ICONS -->
+            <Button fx:id="patientBtn"
+                    text="💉  Patients"
+                    onAction="#openPatientModule"
+                    styleClass="sidebar-btn"/>
+
+            <Button fx:id="queueBtn"
+                    text="⏱️  Queue"
+                    onAction="#openQueueModule"
+                    styleClass="sidebar-btn"/>
+
+            <Button fx:id="doctorBtn"
+                    text="👩‍⚕️  Doctors"
+                    onAction="#openDoctorModule"
+                    styleClass="sidebar-btn"/>
+
+            <Button fx:id="appointmentsBtn"
+                    text="📅  Appointments"
+                    onAction="#openAppointmentsModule"
+                    styleClass="sidebar-btn"/>
+
+        </VBox>
+    </left>
+
+    <!-- CENTER CONTENT -->
+    <center>
+        <StackPane style="-fx-background-color: #ECF0F1;">
+
+            <!-- FIXED PADDING -->
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+
+            <Label text="Welcome to Hospital Management Dashboard"
+                   style="-fx-font-size: 18px; -fx-text-fill: #2C3E50;"/>
+
+        </StackPane>
+    </center>
+
+</BorderPane>

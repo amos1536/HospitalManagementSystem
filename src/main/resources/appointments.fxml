@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<AnchorPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="org.hms.controller.AppointmentsController"
+            prefWidth="800.0" prefHeight="600.0">
+
+    <children>
+
+        <VBox spacing="10" AnchorPane.topAnchor="10" AnchorPane.leftAnchor="10"
+              AnchorPane.rightAnchor="10" AnchorPane.bottomAnchor="10">
+
+            <!-- ===== Form Title ===== -->
+            <Label text="Appointments Management"
+                   style="-fx-font-size: 20px; -fx-font-weight: bold;" />
+
+            <!-- ===== Form Fields ===== -->
+            <GridPane hgap="10" vgap="10">
+                <padding>
+                    <Insets top="10" right="10" bottom="10" left="10"/>
+                </padding>
+
+                <Label text="ID:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtId" editable="false"
+                           GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                <Label text="Patient ID:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtPatientId"
+                           GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                <Label text="Doctor ID:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtDoctorId"
+                           GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                <Label text="Date:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <DatePicker fx:id="dpDate"
+                            GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                <Label text="Status:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtStatus"
+                           GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+            </GridPane>
+
+            <!-- ===== Buttons ===== -->
+            <HBox spacing="10">
+                <Button text="Save" onAction="#handleSave"/>
+                <Button text="Update" onAction="#handleUpdate"/>
+                <Button text="Delete" onAction="#handleDelete"/>
+                <Button text="Clear" onAction="#clearForm"/>
+            </HBox>
+
+            <!-- ===== Table ===== -->
+            <TableView fx:id="tableAppointments" prefHeight="300">
+
+                <columns>
+                    <TableColumn fx:id="colId" text="ID" prefWidth="60"/>
+                    <TableColumn fx:id="colPatientId" text="Patient ID" prefWidth="100"/>
+                    <TableColumn fx:id="colDoctorId" text="Doctor ID" prefWidth="100"/>
+                    <TableColumn fx:id="colDate" text="Date" prefWidth="200"/>
+                    <TableColumn fx:id="colStatus" text="Status" prefWidth="120"/>
+                </columns>
+
+            </TableView>
+
+        </VBox>
+
+    </children>
+</AnchorPane>
+

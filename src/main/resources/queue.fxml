@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="org.hms.controller.QueueController">
+
+    <center>
+        <VBox spacing="15">
+
+            <!-- PADDING FIX -->
+            <padding>
+                <Insets top="15" right="15" bottom="15" left="15"/>
+            </padding>
+
+            <!-- TITLE -->
+            <Label text="Queue Management"
+                   style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+
+            <!-- FORM SECTION -->
+            <GridPane hgap="10" vgap="10">
+
+                <!-- ID -->
+                <Label text="Queue ID:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtId"
+                           editable="false"
+                           GridPane.rowIndex="0"
+                           GridPane.columnIndex="1"/>
+
+                <!-- Patient ID -->
+                <Label text="Patient ID:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtPatientId"
+                           GridPane.rowIndex="1"
+                           GridPane.columnIndex="1"/>
+
+                <!-- Queue Number -->
+                <Label text="Queue Number:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtQueueNumber"
+                           GridPane.rowIndex="2"
+                           GridPane.columnIndex="1"/>
+
+                <!-- Status -->
+                <Label text="Status:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtStatus"
+                           promptText="Waiting / Serving / Completed"
+                           GridPane.rowIndex="3"
+                           GridPane.columnIndex="1"/>
+
+            </GridPane>
+
+            <!-- BUTTONS -->
+            <HBox spacing="10">
+
+                <Button text="Save"
+                        onAction="#handleSave"/>
+
+                <Button text="Update"
+                        onAction="#handleUpdate"/>
+
+                <Button text="Delete"
+                        onAction="#handleDelete"/>
+
+                <Button text="Clear"
+                        onAction="#clearForm"/>
+
+            </HBox>
+
+            <!-- TABLE SECTION -->
+            <TableView fx:id="tableQueue" prefHeight="300">
+
+                <columns>
+                    <TableColumn fx:id="colId"
+                                 text="ID"
+                                 prefWidth="60"/>
+
+                    <TableColumn fx:id="colPatientId"
+                                 text="Patient ID"
+                                 prefWidth="120"/>
+
+                    <TableColumn fx:id="colQueueNumber"
+                                 text="Queue No."
+                                 prefWidth="120"/>
+
+                    <TableColumn fx:id="colStatus"
+                                 text="Status"
+                                 prefWidth="150"/>
+                </columns>
+
+            </TableView>
+
+        </VBox>
+    </center>
+
+</BorderPane>
